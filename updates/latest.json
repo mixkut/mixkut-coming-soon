@@ -1,0 +1,6 @@
+{
+  "version": "1.0.25",
+  "mac": "https://mixkut.com/download/#mac",
+  "windows": "https://mixkut.com/download/#windows",
+  "notes": "FL Studio support (beta) built into the Mac and Windows installers. Stage gain lands closer to -6 dBTP. New help for FL setup and moving your key."
+}
