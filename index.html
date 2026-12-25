@@ -64,6 +64,11 @@ nav{margin-bottom:0}
 footer{padding:10px 22px 16px}
 }
 @media(min-width:900px) and (max-height:760px){.logo{width:170px;margin-bottom:12px}h1{font-size:38px}.hero{margin-bottom:14px}li{font-size:13px;padding:10px 12px}}
+[hidden]{display:none!important}
+.cd div{text-align:center}
+.offer{font-size:17px;color:#fff;margin:0 0 12px}.offer b{color:#C8FF2E}
+.done{background:#121214;border:1px solid #232327;border-radius:14px;padding:20px;max-width:480px;margin:0 auto 34px;outline:0}.done b{font-size:22px}.done p{color:#D5D5DA;font-size:16px;line-height:1.45;margin:6px 0 14px}.done .said{font-size:14px;margin:10px 0 0}.done .said:empty{display:none}
+@media(min-width:900px){.done{margin:0}}
 </style>
 </head>
 <body>
@@ -74,12 +79,14 @@ footer{padding:10px 22px 16px}
 <h1>Plugins that <em>know your session</em></h1>
 <p class="lead">MixKut works inside Ableton Live. It listens to your whole song, tells you what's wrong in plain words, and fixes it when you say so.</p>
 <div class="cd" id="cd" aria-label="Time until launch"><div><b id="cdD">--</b><span>days</span></div><div><b id="cdH">--</b><span>hours</span></div><div><b id="cdM">--</b><span>min</span></div></div>
+<p class="offer"><b>Free for 14 days at launch.</b> No card needed.</p>
 <form id="jf" novalidate>
 <input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email">
 <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button>Tell me when it's out</button>
 </form>
 <p class="fine" id="jm" role="status">One email on launch day, plus mixing tips if you want them. Unsubscribe with one click.</p>
+<div class="done" id="jd" hidden><b>You're on the list</b><p>We'll email you on February 9. Know someone who makes music? Send them this page.</p><button type="button" id="js">Share MixKut</button><p class="said" id="jc" role="status"></p></div>
 </div><div class="b">
 <div class="film"><video controls playsinline preload="none" poster="v-mixkut-launch-trailer.webp" src="mixkut-launch-trailer.mp4"></video></div>
 <img class="faces" src="faces.webp" width="1760" height="240" alt="MixKut and the MK plugins: Master, EQ Pro, Low End, Compressor, Clip Limiter, Imager and Meter">
@@ -96,8 +103,9 @@ footer{padding:10px 22px 16px}
 <a href="https://www.facebook.com/profile.php?id=61595307590218">Facebook</a>
 </nav>
 </main>
-<footer>Free for 14 days at launch, no card. Questions? <a href="mailto:support@mixkut.com">support@mixkut.com</a></footer>
-<script>(()=>{const f=document.getElementById("jf"),m=document.getElementById("jm");f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector("button"),v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="That email doesn't look right. Check it and try again.";return}b.disabled=true;m.textContent="One moment...";try{const r=await fetch("https://beta.mixkut.com/api/join",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,company:f.company.value,page:"home"})});if(!r.ok)throw 0;f.reset();m.textContent="You're on the list. We'll email you on February 9."}catch{m.textContent="That didn't go through. Try again, or write to support@mixkut.com."}b.disabled=false}})()</script>
+<footer>Questions? <a href="mailto:support@mixkut.com">support@mixkut.com</a></footer>
+<script>(()=>{const f=document.getElementById("jf"),m=document.getElementById("jm");f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector("button"),v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="That email doesn't look right. Check it and try again.";return}b.disabled=true;m.textContent="One moment...";try{const r=await fetch("https://beta.mixkut.com/api/join",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,company:f.company.value,page:"home"})});if(!r.ok)throw 0;f.reset();f.hidden=m.hidden=true;document.querySelector(".offer").hidden=true;const d=document.getElementById("jd");d.hidden=false;d.tabIndex=-1;d.focus()}catch{m.textContent="That didn't go through. Try again, or write to support@mixkut.com."}b.disabled=false};
+const c=document.getElementById("jc"),u="https://mixkut.com/";document.getElementById("js").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"MixKut",text:"Plugins that know your session. Launching February 9.",url:u});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(u);c.textContent="Link copied. Paste it to a friend."}catch{c.textContent="Copy this link: mixkut.com"}}})()</script>
 <script>(()=>{const T=Date.parse("2027-02-09T15:00:00Z"),g=i=>document.getElementById(i),t=()=>{let s=Math.max(0,T-Date.now())/1e3;g("cdD").textContent=Math.floor(s/86400);g("cdH").textContent=Math.floor(s%86400/3600);g("cdM").textContent=Math.floor(s%3600/60)};t();setInterval(t,3e4)})()</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "30e8f6c40d1b4ba2bc7542e9a40243a3"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
