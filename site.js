@@ -85,7 +85,7 @@ for(const f of forms)f.onsubmit=async e=>{
     if(!window.PREVIEW){const r=await fetch('https://beta.mixkut.com/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,company:f.company.value,tips,page:'home'})});if(!r.ok)throw 0;saved=(await r.json()).tips!==false}
     const then=!tips?'':saved?"We'll email you on February 9, and send you mixing tips.":"We'll email you on February 9. Your choice for mixing tips didn't save. Write to support@mixkut.com and we'll add you.";
     for(const x of forms){const p=x.parentElement;if(then)p.querySelector('.then').textContent=then;p.querySelector('.tips')?.setAttribute('hidden','');x.hidden=p.querySelector('.fine').hidden=true;p.querySelector('.done').hidden=false}
-    document.body.classList.add('joined');all('.bar').forEach(x=>x.remove());const d=f.parentElement.querySelector('.done');d.focus();
+    document.body.classList.add('joined');window.fbq?.('track','Lead');all('.bar').forEach(x=>x.remove());const d=f.parentElement.querySelector('.done');d.focus();
   }catch{m.textContent="That didn't go through. Try again, or write to support@mixkut.com."}
   b.disabled=false;
 };
