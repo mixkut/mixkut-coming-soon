@@ -78,12 +78,13 @@ for(const e of all('.days'))e.textContent=days>1?days+' days to go':days===1?'To
 // Sign-up
 const forms=all('form.join');
 for(const f of forms)f.onsubmit=async e=>{
-  e.preventDefault();const m=f.parentElement.querySelector('.fine'),b=f.querySelector('button'),v=f.email.value.trim();
+  e.preventDefault();const m=f.parentElement.querySelector('.fine'),b=f.querySelector('button'),v=f.email.value.trim(),tips=f.parentElement.querySelector('.tips input')?.checked===true;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="That email doesn't look right. Check it and try again.";f.email.focus();return}
-  b.disabled=true;m.textContent='One moment...';
+  b.disabled=true;m.textContent='One moment...';let saved=true;
   try{
-    if(!window.PREVIEW){const r=await fetch('https://beta.mixkut.com/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,company:f.company.value,page:'home'})});if(!r.ok)throw 0}
-    for(const x of forms){const p=x.parentElement;x.hidden=p.querySelector('.fine').hidden=true;p.querySelector('.done').hidden=false}
+    if(!window.PREVIEW){const r=await fetch('https://beta.mixkut.com/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,company:f.company.value,tips,page:'home'})});if(!r.ok)throw 0;saved=(await r.json()).tips!==false}
+    const then=!tips?'':saved?"We'll email you on February 9, and send you mixing tips.":"We'll email you on February 9. Your choice for mixing tips didn't save. Write to support@mixkut.com and we'll add you.";
+    for(const x of forms){const p=x.parentElement;if(then)p.querySelector('.then').textContent=then;p.querySelector('.tips')?.setAttribute('hidden','');x.hidden=p.querySelector('.fine').hidden=true;p.querySelector('.done').hidden=false}
     document.body.classList.add('joined');all('.bar').forEach(x=>x.remove());const d=f.parentElement.querySelector('.done');d.focus();
   }catch{m.textContent="That didn't go through. Try again, or write to support@mixkut.com."}
   b.disabled=false;
