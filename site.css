@@ -125,3 +125,4 @@ form{flex-direction:column;align-items:stretch;border:0;padding:0}input[type=ema
 @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
 .j .get{color:var(--ink);font-weight:700;font-size:17px;margin:20px 0 -10px}.joined .get{display:none}
 .tips{display:flex;width:fit-content;align-items:center;gap:10px;margin-top:8px;padding:8px 0;font-size:16px;color:var(--ink);cursor:pointer}.tips[hidden]{display:none}.tips input{width:20px;height:20px;margin:0;accent-color:var(--ink)}.tips+.fine{margin-top:4px}
+.when .days{display:block;margin-top:2px}
