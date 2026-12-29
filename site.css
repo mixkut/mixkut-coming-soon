@@ -123,3 +123,4 @@ form{flex-direction:column;align-items:stretch;border:0;padding:0}input[type=ema
 @media(prefers-reduced-motion:reduce){.rig img{animation:none!important}}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,72px)}.pair img{border-radius:10px;transform:perspective(1300px) rotateY(10deg) rotateX(5deg);box-shadow:0 36px 50px -20px #1c0a4a99}.pair div+div img{transform:perspective(1300px) rotateY(-10deg) rotateX(5deg)}.pair h3{margin-top:34px}.pair p{margin-top:6px;max-width:44ch}
 @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+.j .get{color:var(--ink);font-weight:700;font-size:17px;margin:20px 0 -10px}.joined .get{display:none}
