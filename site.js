@@ -71,8 +71,8 @@ const youtube=box=>{
 const near=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){near.unobserve(x.target);youtube(x.target)}},{rootMargin:'300px'});
 for(const box of all('.yt'))near.observe(box);
 
-// Days to launch, 10 AM New York time on February 9
-const days=Math.ceil((Date.parse('2027-02-09T15:00:00Z')-Date.now())/864e5);
+// Days to launch, 10 AM New York time on February 16
+const days=Math.ceil((Date.parse('2027-02-16T15:00:00Z')-Date.now())/864e5);
 for(const e of all('.days'))e.textContent=days>1?days+' days to go':days===1?'Tomorrow':'';
 
 // Sign-up
@@ -83,7 +83,7 @@ for(const f of forms)f.onsubmit=async e=>{
   b.disabled=true;m.textContent='One moment...';let saved=true;
   try{
     if(!window.PREVIEW){const r=await fetch('https://beta.mixkut.com/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,company:f.company.value,tips,page:'home'})});if(!r.ok)throw 0;saved=(await r.json()).tips!==false}
-    const then=!tips?'':saved?"We'll email you on February 9, and send you mixing tips.":"We'll email you on February 9. Your choice for mixing tips didn't save. Write to support@mixkut.com and we'll add you.";
+    const then=!tips?'':saved?"We'll email you on February 16, and send you mixing tips.":"We'll email you on February 16. Your choice for mixing tips didn't save. Write to support@mixkut.com and we'll add you.";
     for(const x of forms){const p=x.parentElement;if(then)p.querySelector('.then').textContent=then;p.querySelector('.tips')?.setAttribute('hidden','');x.hidden=p.querySelector('.fine').hidden=true;p.querySelector('.done').hidden=false}
     document.body.classList.add('joined');window.fbq?.('track','Lead');all('.bar').forEach(x=>x.remove());const d=f.parentElement.querySelector('.done');d.focus();
   }catch{m.textContent="That didn't go through. Try again, or write to support@mixkut.com."}
